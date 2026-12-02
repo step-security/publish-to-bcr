@@ -152,28 +152,22 @@ export class ReleaseArchive {
       this.artifact.diskPath.endsWith('.txz')
     ) {
       const reader = fs.createReadStream(this.artifact.diskPath);
-      const writer = tar.x({
-        cwd: extractDir,
-      }) as unknown as stream.Writable;
+      const writer = new stream.PassThrough();
+      const extraction = tar.x({ cwd: extractDir, input: writer });
       await decompressXz(reader, writer);
-      await new Promise((resolve) => {
-        writer.on('finish', resolve);
-        writer.end();
-      });
+      writer.end();
+      await extraction;
 
       return;
     }
 
     if (this.artifact.diskPath.endsWith('.tar.zst')) {
       const reader = fs.createReadStream(this.artifact.diskPath);
-      const writer = tar.x({
-        cwd: extractDir,
-      }) as unknown as stream.Writable;
+      const writer = new stream.PassThrough();
+      const extraction = tar.x({ cwd: extractDir, input: writer });
       await decompressZst(reader, writer);
-      await new Promise((resolve) => {
-        writer.on('finish', resolve);
-        writer.end();
-      });
+      writer.end();
+      await extraction;
 
       return;
     }
