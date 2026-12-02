@@ -1,7 +1,7 @@
-import { EventEmitter } from 'node:events';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import stream from 'node:stream';
 import { parse as parseUrl } from 'node:url';
 
 import { mocked } from 'jest-mock';
@@ -144,17 +144,7 @@ describe('extractModuleFile', () => {
   });
 
   test('decompresses zstd-compressed tarballs through fzstd', async () => {
-    // tar.x returns a stream when called without `file:` so the decompressor
-    // can pipe into it. Provide a fake stream that emits 'finish' on end().
-    const fakeWriter = new EventEmitter() as EventEmitter & {
-      end: () => void;
-      write: () => boolean;
-    };
-    fakeWriter.write = () => true;
-    fakeWriter.end = () => {
-      fakeWriter.emit('finish');
-    };
-    mocked(tar.x).mockReturnValueOnce(fakeWriter as never);
+    mocked(tar.x).mockResolvedValueOnce(undefined);
     mocked(fs.createReadStream).mockReturnValueOnce({} as never);
 
     const releaseArchive = await ReleaseArchive.fetch(
@@ -166,6 +156,7 @@ describe('extractModuleFile', () => {
 
     expect(tar.x).toHaveBeenCalledWith({
       cwd: path.join(TEMP_DIR, EXTRACT_FOLDER),
+      input: expect.any(stream.PassThrough),
     });
     expect(decompressZst).toHaveBeenCalled();
   });
@@ -185,15 +176,7 @@ describe('extractModuleFile', () => {
   });
 
   test('extracts a .txz archive using the xz decompressor', async () => {
-    const fakeWriter = new EventEmitter() as EventEmitter & {
-      end: () => void;
-      write: () => boolean;
-    };
-    fakeWriter.write = () => true;
-    fakeWriter.end = () => {
-      fakeWriter.emit('finish');
-    };
-    mocked(tar.x).mockReturnValueOnce(fakeWriter as never);
+    mocked(tar.x).mockResolvedValueOnce(undefined);
     mocked(fs.createReadStream).mockReturnValueOnce({} as never);
 
     const releaseArchive = await ReleaseArchive.fetch(
@@ -205,6 +188,7 @@ describe('extractModuleFile', () => {
 
     expect(tar.x).toHaveBeenCalledWith({
       cwd: path.join(TEMP_DIR, EXTRACT_FOLDER),
+      input: expect.any(stream.PassThrough),
     });
     expect(decompressXz).toHaveBeenCalled();
   });

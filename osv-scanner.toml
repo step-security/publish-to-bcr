@@ -3,5 +3,89 @@ id = "GHSA-jfc7-64v2-mr8c"
 reason = "@sigstore/core 2.0.0 via @actions/attest -> @sigstore/sign (latest @actions/attest pins ^3). The action only signs attestations and never verifies them, so the flawed payloadType binding is not relied on."
 
 [[IgnoredVulns]]
-id = "GHSA-hp3w-g68c-fv3c"
-reason = "sprintf-js is a dev dependency and is not used at runtime"
+id = "GHSA-25mm-r35j-6hgm"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-3wwj-8j6r-q339"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-4pf9-5fpx-xmr6"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-6wwr-g865-f46r"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-72fp-85cc-g945"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-7c32-79xj-j3jp"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-98v3-7xjr-fg83"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-ffhw-4r4q-5cwv"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-gvrf-jx37-rjv5"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-hqgx-p3r3-2cfg"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-jmj2-9c5q-vw73"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-mhqm-9wj8-w7r4"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-mpg7-vg3p-wc3m"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-p96f-8xj2-g85p"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-ph3c-p786-j4rp"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-qv2w-fc3h-pm27"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-rgjp-p5j7-w36x"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-wpwg-r92p-fjjh"
+reason = "tar 7.5.22 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). It is not bundled into dist/ (the CLI uses the direct tar ^8 dependency)."
+
+[[IgnoredVulns]]
+id = "GHSA-3g3m-2fjr-6pw4"
+reason = "glob 10.5.0 / minimatch 9.0.9 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). cacache's glob use is limited to cache rm/verify, which sigstore never invokes (no cachePath is configured), and the inputs are never attacker-controlled patterns."
+
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+reason = "glob 10.5.0 / minimatch 9.0.9 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). cacache's glob use is limited to cache rm/verify, which sigstore never invokes (no cachePath is configured), and the inputs are never attacker-controlled patterns. minimatch 10.2.6 is dev-only (typescript-eslint)."
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+reason = "glob 10.5.0 / minimatch 9.0.9 only via @actions/attest -> @sigstore/sign -> make-fetch-happen -> cacache (latest @actions/attest pins it). cacache's glob use is limited to cache rm/verify, which sigstore never invokes (no cachePath is configured), and the inputs are never attacker-controlled patterns. minimatch 10.2.6 is dev-only (typescript-eslint)."
+
+[[IgnoredVulns]]
+id = "GHSA-qxr8-q827-836c"
+reason = "glob 13 / minimatch 10 only via jest and typescript-eslint (dev tooling, latest versions); not bundled into dist/."
