@@ -4,6 +4,9 @@ import { CreateEntryService } from '../../domain/create-entry.js';
 import { CreateEntryCommand } from './create-entry-command.js';
 import { ApplicationArgs, createParser } from './yargs.js';
 
+// tree-node-cli >=3 depends on ESM-only packages, which Jest on the hermetic
+// Node 20 toolchain cannot require(); the real module is bundled by esbuild.
+jest.mock('tree-node-cli', () => ({ tree: jest.fn() }));
 jest.mock('./create-entry-command.js');
 jest.mock('../../domain/create-entry.js');
 
