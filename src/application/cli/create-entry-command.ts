@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import { Injectable } from '@nestjs/common';
 import chalk from 'chalk';
 import path from 'path';
-import treeNodeCli from 'tree-node-cli';
+import { tree } from 'tree-node-cli';
 import { ArgumentsCamelCase } from 'yargs';
 
 import {
@@ -274,7 +274,10 @@ export class CreateEntryCommand {
 
     const allModules = fs.readdirSync(path.join(localRegistry, 'modules'));
 
-    const entryTree = treeNodeCli(path.join(localRegistry, 'modules'), {
+    const entryTree = tree(path.join(localRegistry, 'modules'), {
+      // tree-node-cli >=2 honors .gitignore by default; the local registry may
+      // live in an ignored directory, so keep the previous behavior.
+      gitignore: false,
       exclude: [
         ...metadata.versions
           .filter((v) => v !== moduleVersion)
